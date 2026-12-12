@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>三重摩宿 3F 雙面採光｜360° 3D 格局與採光互動圖解</title>
+  <meta name="description" content="360° 可拖曳旋轉 3D 半錯層模型、跟著小人回家動線動畫、3F vs 7F 窗景對比與 4F 錯層鄰居剖面圖解。" />
+  <meta property="og:title" content="三重摩宿 3F 雙面採光｜360° 3D 格局與採光互動圖解" />
+  <meta property="og:description" content="點開立即 360° 滑動體驗：向上／向下雙樓梯半錯層、下沉廁所動線、3F vs 7F+ 窗外棟距對比與 190cm 天花板壓迫實測。" />
+  <meta property="og:type" content="website" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root, html.light {
+      --background: #f1f5f9;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --success: #16a34a;
+      --chart-2: #06b6d4;
+    }
+    html.dark {
+      --background: #0f1117;
+      --content: #161922;
+      --card: #1d212c;
+      --border: #333a4a;
+      --card-border: #2a303f;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #2a3142;
+      --secondary-foreground: #e2e8f0;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --success: #22c55e;
+      --chart-2: #06b6d4;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    .nav-pill[data-active="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .sub-pill[data-active="true"] {
+      background-color: color-mix(in srgb, var(--primary) 16%, var(--card));
+      border-color: var(--primary);
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    .toggle-chip[data-on="true"] {
+      background-color: color-mix(in srgb, var(--primary) 18%, var(--card));
+      border-color: var(--primary);
+      color: var(--foreground);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      touch-action: manipulation;
+    }
+    @media (max-width: 640px) {
+      #canvas-dollhouse { height: 390px !important; }
+      #canvas-pov { height: 320px !important; }
+      #canvas-tetris { height: 360px !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
+  <div class="max-w-5xl mx-auto space-y-4 min-w-0">
+
+    <!-- Compact Intuitive Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-[var(--foreground)]">
+            🏠 三重摩宿 3F（22.1坪・雙面採光）身歷其境 3D 圖解
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            不用會看平面圖！直接用「立體模型屋掀開看」、「站在屋內往外看」與「鄰居錯層透視」三步驟秒懂這間房子。
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]">
+            依 591 規格與 11 張現場照重構示意
+          </span>
+          <button id="btn-theme-toggle"
+            class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer font-medium">
+            🌙 深色模式
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Clear Step Tabs -->
+      <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button data-tab="dollhouse" data-active="true"
+          class="nav-pill text-left px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] transition cursor-pointer">
+          <div class="text-sm font-bold">① 3D 立體模型屋（掀開看格局）</div>
+          <div class="text-xs opacity-80 mt-0.5">一鍵掀開上層夾層＋看雙面採光怎麼照</div>
+        </button>
+        <button data-tab="pov" data-active="false"
+          class="nav-pill text-left px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] transition cursor-pointer">
+          <div class="text-sm font-bold">② 站在屋內看實景（第一人稱）</div>
+          <div class="text-xs opacity-80 mt-0.5">實測 3F vs 7F 窗景、190cm壓迫感、冷氣直吹</div>
+        </button>
+        <button data-tab="tetris" data-active="false"
+          class="nav-pill text-left px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] transition cursor-pointer">
+          <div class="text-sm font-bold">③ 上下層鄰居怎麼交錯（噪音＆空調）</div>
+          <div class="text-xs opacity-80 mt-0.5">看懂 4F 客廳為什麼剛好壓在 3F 主臥上</div>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== VIEW 1: 360° INTERACTIVE 3D TOUR ==================== -->
+    <section id="view-dollhouse" class="space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <!-- Top Bar: Guided Movie Tour + Camera Angle Switchers -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-tour-play"
+              class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shadow-sm">
+              ⏸ 暫停「跟著小人回家」動畫
+            </button>
+            <span class="text-xs text-[var(--muted-foreground)]">🖱️ 畫面可按住拖曳 360° 自由旋轉</span>
+          </div>
+
+          <!-- 4 Quick Camera Angles -->
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button data-cam="split" class="cam-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">🪜 看雙向樓梯高低差</button>
+            <button data-cam="entry" class="cam-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">⬇️ 看入口往下進廁所</button>
+            <button data-cam="sun" class="cam-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">☀️ 看雙面採光</button>
+            <button data-cam="top" class="cam-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">🗺️ 正上方平面圖</button>
+          </div>
+        </div>
+
+        <!-- Big 360° 3D Interactive Stage -->
+        <div class="rounded-xl overflow-hidden border border-[var(--border)] relative select-none">
+          <canvas id="canvas-dollhouse" style="height: 490px; cursor: grab; touch-action: none;"></canvas>
+          <!-- Cinema Subtitle Bar overlaid cleanly at bottom -->
+          <div id="tour-subtitle"
+            class="px-4 py-2.5 border-t border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+            <strong>① 先看懂「半錯層三段高低」：</strong>左邊客廳與玄關在<strong>中層 (0cm)</strong>，中間樓梯一分為二——<strong>🔵 向下走 -80cm 進廁所與下層次臥</strong>，<strong>🟠 向上走 +145cm 到上層主臥</strong>！
+          </div>
+        </div>
+
+        <!-- 6-Step Clickable Storyboard Progress Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
+          <button data-step="0" data-active="true" class="tour-step-btn sub-pill px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer text-left">
+            <div class="font-bold">1. 🪜 看高低三層</div>
+            <div class="opacity-75 truncate">中層0 / 下-80 / 上+145</div>
+          </button>
+          <button data-step="1" data-active="false" class="tour-step-btn sub-pill px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer text-left">
+            <div class="font-bold">2. 🚪 推門進玄關</div>
+            <div class="opacity-75 truncate">眼前就是雙向樓梯口</div>
+          </button>
+          <button data-step="2" data-active="false" class="tour-step-btn sub-pill px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer text-left">
+            <div class="font-bold">3. ⬇️ 往下進廁所</div>
+            <div class="opacity-75 truncate">走下5階(-80cm)無窗衛浴</div>
+          </button>
+          <button data-step="3" data-active="false" class="tour-step-btn sub-pill px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer text-left">
+            <div class="font-bold">4. 🖥️ 下層次臥</div>
+            <div class="opacity-75 truncate">同在下沉層＋側窗冷氣</div>
+          </button>
+          <button data-step="4" data-active="false" class="tour-step-btn sub-pill px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer text-left">
+            <div class="font-bold">5. 🛋️ 客廳＆採光</div>
+            <div class="opacity-75 truncate">中層3米＋雙面開窗</div>
+          </button>
+          <button data-step="5" data-active="false" class="tour-step-btn sub-pill px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer text-left">
+            <div class="font-bold">6. ⬆️ 往上爬主臥</div>
+            <div class="opacity-75 truncate">爬7階(+145cm)進主臥</div>
+          </button>
+        </div>
+
+        <!-- Secondary Controls: Mezzanine Mode + Sunlight & Environment -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[var(--border)] text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-[var(--muted-foreground)]">上層夾層：</span>
+            <button data-mezz="hide" data-active="false" class="mezz-btn sub-pill px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">👁️ 隱藏（看1F＆下沉層）</button>
+            <button data-mezz="lift" data-active="true" class="mezz-btn sub-pill px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">⬆️ 掀開浮起</button>
+            <button data-mezz="show" data-active="false" class="mezz-btn sub-pill px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">🏠 完整蓋上</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              ☀️ 時間
+              <input id="dh-sun" type="range" min="7" max="17.5" step="0.1" value="9.8" class="w-24 accent-[var(--primary)] cursor-pointer" />
+              <span id="dh-time-text" class="font-mono font-bold text-[var(--foreground)] w-11">09:48</span>
+            </label>
+            <button id="dh-curtain" data-on="false" class="toggle-chip px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer">🪟 拉窗簾</button>
+            <button id="dh-neighbor" data-on="false" class="toggle-chip px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer">🏢 顯示5F遮擋線</button>
+            <button id="dh-wind" data-on="true" class="toggle-chip px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer">🍃 雙面風</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FIRST-PERSON IMMERSIVE POV ==================== -->
+    <section id="view-pov" class="space-y-3 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <!-- Choose where you stand -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">你現在站在哪裡看？</span>
+          <button data-pov="living" data-active="true" class="sub-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+            🛋️ 站在 3 米客廳看落地窗外
+          </button>
+          <button data-pov="master" data-active="false" class="sub-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+            🛏️ 站進上層主臥（實測天花板壓迫）
+          </button>
+          <button data-pov="single" data-active="false" class="sub-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+            🖥️ 坐在下層次臥（看窗景＋冷氣直吹）
+          </button>
+        </div>
+
+        <!-- Big First-Person Viewport -->
+        <div class="rounded-xl overflow-hidden border border-[var(--border)]">
+          <canvas id="canvas-pov" style="height: 430px;"></canvas>
+        </div>
+
+        <!-- Context-Specific Interactive Controls -->
+        <!-- Controls for Living POV -->
+        <div id="pov-ctrl-living" class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="pov-floor-btn"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                🔄 一鍵對比：如果買在 7 樓以上會看到什麼？
+              </button>
+              <button id="pov-curtain-btn" data-on="false"
+                class="toggle-chip px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+                🪟 拉上窗簾（遮擋對面鄰居視線）
+              </button>
+            </div>
+            <div class="flex items-center gap-2 text-xs min-w-[200px] flex-1 sm:flex-initial">
+              <span class="text-[var(--muted-foreground)] shrink-0">時間：</span>
+              <input id="pov-time-slider" type="range" min="7.5" max="17.5" step="0.1" value="10" class="w-full accent-[var(--primary)] cursor-pointer" />
+              <span id="pov-time-label" class="font-mono font-bold shrink-0">10:00</span>
+            </div>
+          </div>
+          <p id="pov-living-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">目前視角（本戶 3 樓）：</strong>
+            拉開窗簾就能直接看到對面老舊公寓的紅磚外牆、綠色雨遮與窗戶，幾乎沒有景觀棟距；為了隱私拉上窗簾後，客廳立刻變暗。點上方藍色按鈕試試看「7 樓以上」的差別！
+          </p>
+        </div>
+
+        <!-- Controls for Master POV -->
+        <div id="pov-ctrl-master" class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-3 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex-1 min-w-[220px] space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-bold text-[var(--foreground)]">📏 拖曳你的身高（視角會真的往上逼近天花板！）</span>
+                <span id="pov-h-label" class="font-mono font-bold text-[var(--primary)]">172 cm（離天花板僅 18 cm）</span>
+              </div>
+              <input id="pov-h-slider" type="range" min="155" max="186" step="1" value="172" class="w-full accent-[var(--primary)] cursor-pointer" />
+            </div>
+            <button id="pov-hand-btn" data-on="true"
+              class="toggle-chip px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+              ✋ 模擬穿衣舉手：開
+            </button>
+          </div>
+          <p id="pov-master-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            上層主臥與客廳陽台、下層次臥<strong>同一面朝東南開窗</strong>（採光比純暗房好），但 3 樓窗外同樣面對對面舊公寓；且如 591 照片 2/11 所示，三門高衣櫃幾近頂天、門框上方幾無留白——把身高拉到 178 cm 以上，即可感受 190cm 天花板壓迫感。
+          </p>
+        </div>
+
+        <!-- Controls for Single Bedroom POV -->
+        <div id="pov-ctrl-single" class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-[var(--foreground)]">❄️ 對應 591 照片 4/11：下沉層單人次臥實況</span>
+            <button id="pov-ac-btn" data-on="true"
+              class="toggle-chip px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+              ❄️ 模擬開啟冷氣：吹送中
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            這間位在下沉層 (-80cm)，擁有<strong>與客廳陽台同一面併排的東南向推開窗（窗 ②）</strong>；畫面中同時呈現兩個現實痛點：① 窗外極近距離即為對面舊公寓外牆與鐵窗；② <strong>冷氣室內機直接裝在單人床正上方</strong>，睡覺時冷風直吹頭頸。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TETRIS STAGGERED NEIGHBORS ==================== -->
+    <section id="view-tetris" class="space-y-3 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">
+              🧱 為什麼說三重摩宿像「俄羅斯方塊」？一張圖看懂 2F / 3F / 4F 咬合關係
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              藍色＝3 米客廳區 ｜ 橘黃色＝4.2 米臥室夾層區。單數層（3F）與雙數層（2F、4F）左右顛倒咬合！
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="t-noise-btn" data-on="true"
+              class="toggle-chip px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+              🔊 模擬 23:00 4F 鄰居活動噪音：開
+            </button>
+            <button id="t-heat-btn" data-on="true"
+              class="toggle-chip px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+              🔥 模擬夏天冷熱空氣分層：開
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-[var(--border)]">
+          <canvas id="canvas-tetris" style="height: 460px;"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">🔊 噪音死角原因：</strong>
+            <span class="text-[var(--muted-foreground)]">一般大樓是「樓上臥室對樓下臥室」，但錯層結構讓 <strong>4F 鄰居的客廳電視與走道，剛好疊在 3F 上層主臥的正上方</strong>。夜貓族鄰居半夜拉椅子或走路，低頻震動最容易干擾睡眠。</span>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">🔥 冷氣分層原因：</strong>
+            <span class="text-[var(--muted-foreground)]">冷空氣重、往下沉（下層客廳與次臥很冷），熱空氣輕、往上飄並卡在 190cm 的上層主臥天花板下，形成「樓下蓋棉被、樓上流汗」的體感落差。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ================== Utilities & Theme ==================
+    function getPalette() {
+      const s = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (k, fb) => (s.getPropertyValue(k) || '').trim() || fb;
+      return {
+        isLight,
+        bg: v('--content', isLight ? '#f4f6f9' : '#14151a'),
+        card: v('--card', isLight ? '#ffffff' : '#1e2028'),
+        border: v('--border', isLight ? '#cbd5e1' : '#333745'),
+        fg: v('--foreground', isLight ? '#0f172a' : '#f8fafc'),
+        muted: v('--muted-foreground', isLight ? '#475569' : '#94a3b8'),
+        primary: v('--primary', '#3b82f6'),
+        warning: v('--warning', '#f59e0b'),
+        error: v('--error', '#ef4444'),
+        success: v('--success', '#22c55e'),
+      };
+    }
+
+    function fitCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return null;
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
+    // ================== App State ==================
+    const S = {
+      tab: 'dollhouse',
+      t: 0,
+      // View 1: 360° Interactive 3D Half-Split-Level Tour
+      yaw: -0.35,
+      pitch: 0.54,       // Start at clear 3D oblique showing the 3 elevations (0cm / -80cm / +145cm)!
+      targetYaw: -0.35,
+      targetPitch: 0.54,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      tourPlaying: true,
+      tourStep: 0,
+      tourTimer: 0,
+      mezzMode: 'lift',  // Start lifted so BOTH downward stairs+bathroom AND upper master are unmistakable at t=0!
+      mezzAlpha: 0.92,
+      mezzLift: 1.85,
+      doorOpen: 0.85,
+      walker: { x: -2.35, y: -3.25, z: 0 },
+      walkerQueue: [],
+      targetWalker: { x: -2.35, y: -3.25, z: 0 },
+      dhHour: 9.8,
+      dhNeighbor: false,
+      dhCurtain: false,
+      dhCurtainAmt: 0,
+      dhWind: true,
+      // View 2: First-Person POV
+      pov: 'living', // 'living' | 'master' | 'single'
+      povHighFloor: false,
+      povFloorLerp: 0, // 0 = 3F, 1 = 7F+
+      povCurtain: false,
+      povCurtainLerp: 0,
+      povHour: 10.0,
+      povHeight: 172,
+      povHand: true,
+      povAC: true,
+      // View 3: Tetris
+      tNoise: true,
+      tHeat: true,
+    };
+
+    // ================== Navigation ==================
+    document.querySelectorAll('.nav-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        S.tab = btn.dataset.tab;
+        document.querySelectorAll('.nav-pill').forEach(b => b.dataset.active = (b.dataset.tab === S.tab));
+        ['dollhouse', 'pov', 'tetris'].forEach(id => {
+          document.getElementById('view-' + id).classList.toggle('hidden', id !== S.tab);
+        });
+      });
+    });
+
+    // View 1: 6-Stop Guided Movie Tour Definitions (TRUE HALF-SPLIT-LEVEL: 0cm / -80cm / +145cm!)
+    const TOUR_STOPS = [
+      {
+        yaw: -0.35, pitch: 0.54, mezz: 'lift', neighbor: false,
+        path: [{ x: -2.35, y: -3.25, z: 0 }],
+        text: '<strong>① 先看懂「半錯層三段高低」：</strong>左邊客廳與玄關在<strong>中層 (0cm)</strong>，中間樓梯一分為二——<strong>🔵 向下走 -80cm 進廁所與下層次臥</strong>，<strong>🟠 向上走 +145cm 到上層主臥</strong>！',
+      },
+      {
+        yaw: 2.55, pitch: 0.56, mezz: 'hide', neighbor: false,
+        path: [{ x: -2.30, y: -2.70, z: 0 }, { x: -2.15, y: -1.85, z: 0 }],
+        text: '<strong>② 推開電子鎖大門進中層玄關 (0cm)：</strong>一進門右側是白色鞋櫃，眼前正對兩道不同方向的樓梯——左道 <strong>⬇️ 往下進廁所</strong>、右道 <strong>⬆️ 往上爬主臥</strong>！',
+      },
+      {
+        yaw: 2.05, pitch: 0.62, mezz: 'hide', neighbor: false,
+        path: [{ x: -1.35, y: -2.02, z: 0 }, { x: -0.60, y: -2.02, z: -0.40 }, { x: 0.15, y: -2.02, z: -0.80 }, { x: 0.90, y: -1.65, z: -0.80 }],
+        text: '<strong>③ 看小人順著藍色樓梯「⬇️ 往下走 5 階 (-80cm)」進廁所！</strong>摩宿半錯層的衛浴在下沉層，連從客廳或玄關去上廁所都要先往下走階梯（且衛浴無對外窗）。',
+      },
+      {
+        yaw: 0.28, pitch: 0.52, mezz: 'lift', neighbor: false,
+        path: [{ x: 0.70, y: -0.50, z: -0.80 }, { x: 1.45, y: 0.85, z: -0.80 }],
+        text: '<strong>④ 同在下沉層 (-80cm) 轉進「🖥️ 下層單人次臥」：</strong>前側有<strong>與客廳陽台同一面併排的東南向推開窗（窗②）</strong>，但窗外緊鄰舊公寓鐵窗，且冷氣裝在單人床正上方直吹。',
+      },
+      {
+        yaw: -0.32, pitch: 0.50, mezz: 'lift', neighbor: true,
+        path: [{ x: 0.15, y: -2.02, z: -0.80 }, { x: -1.35, y: -2.02, z: 0 }, { x: -1.75, y: 0.85, z: 0 }],
+        text: '<strong>⑤ 走回中層 (0cm) 進「🛋️ 3 米客廳＋東南陽台」：</strong>整排東南向立面涵蓋「客廳落地窗①＋下層次臥窗②＋上層主臥窗③」，上午有斜射陽光，但 3 樓高度全受對面 5F 舊公寓遮蔽。',
+      },
+      {
+        yaw: -0.22, pitch: 0.34, mezz: 'show', neighbor: false,
+        path: [{ x: -1.55, y: -1.02, z: 0 }, { x: -0.68, y: -1.02, z: 0.72 }, { x: 0.25, y: -1.02, z: 1.45 }, { x: 1.50, y: -0.25, z: 1.45 }],
+        text: '<strong>⑥ 看小人爬暖木色樓梯「⬆️ 往上 7 階 (+145cm)」進上層主臥！</strong>主臥前側同樣有<strong>東南向對外窗（窗③）</strong>；但淨高僅約 195cm，且<strong>半夜上廁所要先下 7 階回玄關、再往下 5 階進廁所（共落差 225cm）</strong>！',
+      },
+    ];
+
+    const btnTourPlay = document.getElementById('btn-tour-play');
+    const tourSubEl = document.getElementById('tour-subtitle');
+    const dhNeighborBtn = document.getElementById('dh-neighbor');
+
+    function setMezzMode(mode) {
+      S.mezzMode = mode;
+      document.querySelectorAll('.mezz-btn').forEach(b => b.dataset.active = (b.dataset.mezz === mode));
+    }
+
+    function applyTourStep(idx, keepPlaying = true) {
+      S.tourStep = idx;
+      S.tourTimer = 0;
+      const st = TOUR_STOPS[idx];
+      S.targetYaw = st.yaw;
+      S.targetPitch = st.pitch;
+      S.walkerQueue = st.path.map(p => ({ ...p }));
+      S.targetWalker = S.walkerQueue.shift();
+      setMezzMode(st.mezz);
+      S.dhNeighbor = st.neighbor;
+      dhNeighborBtn.dataset.on = S.dhNeighbor;
+      tourSubEl.innerHTML = st.text;
+      document.querySelectorAll('.tour-step-btn').forEach(b => b.dataset.active = (parseInt(b.dataset.step, 10) === idx));
+      if (!keepPlaying) {
+        S.tourPlaying = false;
+        btnTourPlay.textContent = '▶ 繼續「跟著小人回家」動畫';
+      }
+    }
+
+    btnTourPlay.addEventListener('click', () => {
+      S.tourPlaying = !S.tourPlaying;
+      btnTourPlay.textContent = S.tourPlaying ? '⏸ 暫停「跟著小人回家」動畫' : '▶ 繼續「跟著小人回家」動畫';
+      if (S.tourPlaying) { S.tourTimer = 0; }
+    });
+
+    document.querySelectorAll('.tour-step-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyTourStep(parseInt(btn.dataset.step, 10), false));
+    });
+
+    const CAM_PRESETS = {
+      split: { yaw: -0.30, pitch: 0.38, mezz: 'lift', neighbor: false, msg: '<strong>🪜 雙向樓梯高低差視角：</strong>清楚看到左半邊地坪在 0cm，右半邊整塊往下沉 -80cm！中間青藍色階梯往下進廁所＆次臥，暖木色階梯往上到 +145cm 上層主臥。' },
+      entry: { yaw: 2.35,  pitch: 0.60, mezz: 'hide', neighbor: false, msg: '<strong>⬇️ 北側大門往下進廁所視角：</strong>從大門進來後，沿著藍色向下樓梯走下 5 階 (-80cm)，直接進到下沉層的水藍色乾濕分離衛浴！' },
+      sun:   { yaw: -0.25, pitch: 0.46, mezz: 'show', neighbor: true,  msg: '<strong>☀️ 東南面併排開窗採光視角：</strong>清楚看到整排東南外牆共有三面窗——左前「客廳陽台落地窗①」、右前下層「次臥窗②」與右前上層「主臥窗③」，以及對面 5F 舊公寓遮擋線！' },
+      top:   { yaw: 0.0,   pitch: 1.44, mezz: 'hide', neighbor: false, msg: '<strong>🗺️ 正上方平面視角：</strong>上方綠色＝大門入口，中間青藍階梯往下＝右上方水藍廁所＆右下方次臥（都在 -80cm），左下方＝中層 0cm 客廳與陽台。' },
+    };
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = CAM_PRESETS[btn.dataset.cam];
+        S.tourPlaying = false;
+        btnTourPlay.textContent = '▶ 繼續「跟著小人回家」動畫';
+        S.targetYaw = p.yaw;
+        S.targetPitch = p.pitch;
+        setMezzMode(p.mezz);
+        S.dhNeighbor = p.neighbor;
+        dhNeighborBtn.dataset.on = S.dhNeighbor;
+        tourSubEl.innerHTML = p.msg;
+      });
+    });
+
+    document.querySelectorAll('.mezz-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        S.tourPlaying = false;
+        btnTourPlay.textContent = '▶ 繼續「跟著小人回家」動畫';
+        setMezzMode(btn.dataset.mezz);
+      });
+    });
+
+    // Mouse & Touch 360° Drag-to-Rotate on 3D Canvas!
+    const dhCanvasEl = document.getElementById('canvas-dollhouse');
+    dhCanvasEl.addEventListener('pointerdown', (e) => {
+      S.dragging = true;
+      S.lastX = e.clientX;
+      S.lastY = e.clientY;
+      S.tourPlaying = false;
+      btnTourPlay.textContent = '▶ 繼續「跟著小人回家」動畫';
+      dhCanvasEl.style.cursor = 'grabbing';
+      dhCanvasEl.setPointerCapture(e.pointerId);
+    });
+    dhCanvasEl.addEventListener('pointermove', (e) => {
+      if (!S.dragging) return;
+      const dx = e.clientX - S.lastX;
+      const dy = e.clientY - S.lastY;
+      S.lastX = e.clientX;
+      S.lastY = e.clientY;
+      S.targetYaw -= dx * 0.009;
+      S.targetPitch = Math.max(0.26, Math.min(1.48, S.targetPitch + dy * 0.007));
+    });
+    dhCanvasEl.addEventListener('pointerup', () => { S.dragging = false; dhCanvasEl.style.cursor = 'grab'; });
+    dhCanvasEl.addEventListener('pointercancel', () => { S.dragging = false; dhCanvasEl.style.cursor = 'grab'; });
+
+    const dhSun = document.getElementById('dh-sun');
+    dhSun.addEventListener('input', () => { S.dhHour = parseFloat(dhSun.value); });
+
+    dhNeighborBtn.addEventListener('click', () => {
+      S.dhNeighbor = !S.dhNeighbor;
+      dhNeighborBtn.dataset.on = S.dhNeighbor;
+    });
+
+    const dhCurtainBtn = document.getElementById('dh-curtain');
+    dhCurtainBtn.addEventListener('click', () => {
+      S.dhCurtain = !S.dhCurtain;
+      dhCurtainBtn.dataset.on = S.dhCurtain;
+    });
+
+    const dhWindBtn = document.getElementById('dh-wind');
+    dhWindBtn.addEventListener('click', () => {
+      S.dhWind = !S.dhWind;
+      dhWindBtn.dataset.on = S.dhWind;
+    });
+
+    // View 2 Controls
+    document.querySelectorAll('.sub-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        S.pov = btn.dataset.pov;
+        document.querySelectorAll('.sub-pill').forEach(b => b.dataset.active = (b.dataset.pov === S.pov));
+        ['living', 'master', 'single'].forEach(p => {
+          document.getElementById('pov-ctrl-' + p).classList.toggle('hidden', p !== S.pov);
+        });
+      });
+    });
+
+    const povFloorBtn = document.getElementById('pov-floor-btn');
+    povFloorBtn.addEventListener('click', () => {
+      S.povHighFloor = !S.povHighFloor;
+      povFloorBtn.textContent = S.povHighFloor
+        ? '🔄 切回現實：看看本戶 3 樓實際窗景'
+        : '🔄 一鍵對比：如果買在 7 樓以上會看到什麼？';
+      document.getElementById('pov-living-desc').innerHTML = S.povHighFloor
+        ? '<strong class="text-[var(--foreground)]">對比視角（如果是 7 樓以上）：</strong>視野直接越過對面 5 樓舊公寓屋頂，看到藍天與遠景！不需要整天拉窗簾，這就是為什麼同社區後棟 7 樓成交單價能比低樓層高出許多。'
+        : '<strong class="text-[var(--foreground)]">目前視角（本戶 3 樓）：</strong>拉開窗簾就能直接看到對面老舊公寓的紅磚外牆、綠色雨遮與窗戶，幾乎沒有景觀棟距；為了隱私拉上窗簾後，客廳立刻變暗。點上方藍色按鈕試試看「7 樓以上」的差別！';
+    });
+
+    const povCurtainBtn = document.getElementById('pov-curtain-btn');
+    povCurtainBtn.addEventListener('click', () => {
+      S.povCurtain = !S.povCurtain;
+      povCurtainBtn.dataset.on = S.povCurtain;
+      povCurtainBtn.textContent = S.povCurtain ? '🪟 拉開窗簾（看窗外）' : '🪟 拉上窗簾（遮擋對面鄰居視線）';
+    });
+
+    const povTimeSlider = document.getElementById('pov-time-slider');
+    povTimeSlider.addEventListener('input', () => {
+      S.povHour = parseFloat(povTimeSlider.value);
+      const hh = Math.floor(S.povHour);
+      const mm = Math.round((S.povHour - hh) * 60) % 60;
+      document.getElementById('pov-time-label').textContent = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+    });
+
+    const povHSlider = document.getElementById('pov-h-slider');
+    povHSlider.addEventListener('input', () => {
+      S.povHeight = parseInt(povHSlider.value, 10);
+      const gap = 190 - S.povHeight;
+      document.getElementById('pov-h-label').textContent = `${S.povHeight} cm（離 190cm 天花板僅剩 ${gap} cm）`;
+    });
+
+    const povHandBtn = document.getElementById('pov-hand-btn');
+    povHandBtn.addEventListener('click', () => {
+      S.povHand = !S.povHand;
+      povHandBtn.dataset.on = S.povHand;
+      povHandBtn.textContent = S.povHand ? '✋ 模擬穿衣舉手：開' : '✋ 模擬穿衣舉手：關';
+    });
+
+    const povACBtn = document.getElementById('pov-ac-btn');
+    povACBtn.addEventListener('click', () => {
+      S.povAC = !S.povAC;
+      povACBtn.dataset.on = S.povAC;
+      povACBtn.textContent = S.povAC ? '❄️ 模擬開啟冷氣：吹送中' : '❄️ 模擬開啟冷氣：關閉';
+    });
+
+    // View 3 Controls
+    const tNoiseBtn = document.getElementById('t-noise-btn');
+    tNoiseBtn.addEventListener('click', () => {
+      S.tNoise = !S.tNoise;
+      tNoiseBtn.dataset.on = S.tNoise;
+      tNoiseBtn.textContent = S.tNoise ? '🔊 模擬 23:00 4F 鄰居活動噪音：開' : '🔊 模擬 23:00 4F 鄰居活動噪音：關';
+    });
+    const tHeatBtn = document.getElementById('t-heat-btn');
+    tHeatBtn.addEventListener('click', () => {
+      S.tHeat = !S.tHeat;
+      tHeatBtn.dataset.on = S.tHeat;
+      tHeatBtn.textContent = S.tHeat ? '🔥 模擬夏天冷熱空氣分層：開' : '🔥 模擬夏天冷熱空氣分層：關';
+    });
+
+    // ================== RENDER 1: TRUE 360° ROTATABLE 3D WALKTHROUGH ENGINE ==================
+    function drawDollhouse() {
+      const canvas = document.getElementById('canvas-dollhouse');
+      const fit = fitCanvas(canvas);
+      if (!fit) return;
+      const { ctx, w, h } = fit;
+      const P = getPalette();
+
+      const hr = S.dhHour;
+      const hh = Math.floor(hr);
+      const mm = Math.round((hr - hh) * 60) % 60;
+      document.getElementById('dh-time-text').textContent = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+
+      const seBeam = Math.max(0, Math.exp(-Math.pow((hr - 9.8) / 2.4, 2))) * (1 - S.dhCurtainAmt * 0.72);
+      const sideBeam = Math.max(0, Math.exp(-Math.pow((hr - 12.6) / 2.6, 2))) * (1 - S.dhCurtainAmt * 0.72);
+
+      // Clean architectural backdrop
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+      if (P.isLight) {
+        bgGrad.addColorStop(0, '#eef4fb');
+        bgGrad.addColorStop(1, '#e2e8f0');
+      } else {
+        bgGrad.addColorStop(0, '#111622');
+        bgGrad.addColorStop(1, '#181a20');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 3D Camera Basis (yaw around Z, pitch from horizon 0 -> top-down PI/2)
+      const yaw = S.yaw;
+      const pitch = S.pitch;
+      const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+      const camDir = { x: syaw * cp, y: cyaw * cp, z: sp };
+      const rightV = { x: cyaw, y: -syaw, z: 0 };
+      const upV    = { x: -syaw * sp, y: -cyaw * sp, z: cp };
+
+      // Dynamic scale adapts gracefully from top-down blueprint to 3D side angle!
+      const isTopDown = pitch > 1.15;
+      const scale = Math.min(w / 10.6, h / (isTopDown ? 8.4 : 9.4));
+      const cx = w * 0.50;
+      const cy = h * (isTopDown ? 0.51 : 0.54);
+
+      function proj(x, y, z) {
+        const zc = z - 1.05;
+        return {
+          x: cx + (x * rightV.x + y * rightV.y) * scale,
+          y: cy - (x * upV.x + y * upV.y + zc * upV.z) * scale,
+          d: x * camDir.x + y * camDir.y + zc * camDir.z
+        };
+      }
+
+      function drawPolyPts(pts, fill, stroke, lw = 1) {
+        ctx.beginPath();
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+      }
+
+      function drawQuad3D(p1, p2, p3, p4, fill, stroke, lw = 1) {
+        drawPolyPts([proj(...p1), proj(...p2), proj(...p3), proj(...p4)], fill, stroke, lw);
+      }
+
+      // Painter's face queue for glitch-free 360° sorting inside each vertical layer
+      const facesL1 = [];
+      const facesL2 = [];
+
+      function pushBox(list, x1, y1, z1, x2, y2, z2, topC, sideX, sideY, strokeC = '#64748b', lw = 0.85) {
+        const faces = [
+          { n: [0, 0, 1],  pts: [[x1,y1,z2],[x2,y1,z2],[x2,y2,z2],[x1,y2,z2]], c: topC },
+          { n: [0, 0, -1], pts: [[x1,y1,z1],[x1,y2,z1],[x2,y2,z1],[x2,y1,z1]], c: sideY },
+          { n: [1, 0, 0],  pts: [[x2,y1,z1],[x2,y2,z1],[x2,y2,z2],[x2,y1,z2]], c: sideX },
+          { n: [-1, 0, 0], pts: [[x1,y2,z1],[x1,y1,z1],[x1,y1,z2],[x1,y2,z2]], c: sideX },
+          { n: [0, 1, 0],  pts: [[x1,y2,z1],[x2,y2,z1],[x2,y2,z2],[x1,y2,z2]], c: sideY },
+          { n: [0, -1, 0], pts: [[x2,y1,z1],[x1,y1,z1],[x1,y1,z2],[x2,y1,z2]], c: sideY },
+        ];
+        faces.forEach(f => {
+          const dot = f.n[0]*camDir.x + f.n[1]*camDir.y + f.n[2]*camDir.z;
+          if (dot > 0.01) {
+            const p2d = f.pts.map(pt => proj(pt[0], pt[1], pt[2]));
+            const avgD = (p2d[0].d + p2d[1].d + p2d[2].d + p2d[3].d) / 4;
+            list.push({ pts: p2d, fill: f.c, stroke: strokeC, lw, d: avgD });
+          }
+        });
+      }
+
+      function pushQuad(list, pts3, fill, stroke, lw = 1) {
+        const p2d = pts3.map(pt => proj(pt[0], pt[1], pt[2]));
+        const avgD = p2d.reduce((a, b) => a + b.d, 0) / p2d.length;
+        list.push({ pts: p2d, fill, stroke, lw, d: avgD });
+      }
+
+      // ---- LAYER 0: TRUE HALF-SPLIT-LEVEL STEPPED BASE SLAB (LEFT 0cm ｜ RIGHT SUNKEN -80cm!) ----
+      const baseList = [];
+      // Left Half Concrete Slab (Entry + 3M Living + SE Balcony at MIDDLE ELEVATION Z = 0.00m)
+      pushBox(baseList, -3.2, -2.7, -1.02, 0.0, 2.7, 0.0, '#e2e8f0', '#94a3b8', '#64748b', '#475569', 1);
+      // Right Half Sunken Concrete Slab (Bathroom + Lower Single Bedroom at SUNKEN Z = -0.80m!!)
+      pushBox(baseList, 0.0, -2.7, -1.02, 3.2, 2.5, -0.80, '#cbd5e1', '#64748b', '#475569', '#334155', 1);
+      // Outside Elevator Hallway Landing right outside Front Door (North side Y: -3.65..-2.7, Z = 0.00m)
+      pushBox(baseList, -3.05, -3.65, -0.22, -1.60, -2.7, 0.0, P.isLight ? '#cbd5e1' : '#2a2f3d', '#94a3b8', '#64748b', '#64748b', 1);
+      baseList.sort((a, b) => a.d - b.d).forEach(f => drawPolyPts(f.pts, f.fill, f.stroke, f.lw));
+
+      // Welcome Doormat + Animated Green Arrow pointing into Front Door (Z = 0.00m)
+      drawQuad3D([-2.72,-3.22,0.01], [-1.95,-3.22,0.01], [-1.95,-2.76,0.01], [-2.72,-2.76,0.01], '#92400e', '#78350f', 1);
+      const arrShift = (S.t * 0.5) % 0.35;
+      const ar1 = proj(-2.35, -3.62 + arrShift, 0.05);
+      const ar2 = proj(-2.35, -2.85 + arrShift, 0.05);
+      ctx.save();
+      ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(ar1.x, ar1.y); ctx.lineTo(ar2.x, ar2.y); ctx.stroke();
+      ctx.restore();
+
+      // Floor Zones (Color-Coded by Elevation!)
+      // LEFT HALF (Z = 0.00m — 中層玄關＆3米客廳):
+      // 1) Entry Foyer (warm pale yellow, Z = 0.00m)
+      drawQuad3D([-3.2,-2.7,0.01], [-1.35,-2.7,0.01], [-1.35,-0.65,0.01], [-3.2,-0.65,0.01],
+        P.isLight ? '#fef9c3' : '#3d3924', '#ca8a04', 1);
+      // 2) 3M Living Room (crisp white tile, Z = 0.00m)
+      drawQuad3D([-3.2,-0.65,0.01], [0,-0.65,0.01], [0,1.9,0.01], [-3.2,1.9,0.01],
+        P.isLight ? '#ffffff' : '#2e3340', '#94a3b8', 0.9);
+      // 3) SE Balcony (stone gray, Z = 0.00m)
+      drawQuad3D([-3.2,1.9,0.01], [0,1.9,0.01], [0,2.7,0.01], [-3.2,2.7,0.01],
+        P.isLight ? '#cbd5e1' : '#232834', '#64748b', 1);
+
+      // RIGHT HALF (SUNKEN Z = -0.80m — 往下半層：廁所衛浴＆下層次臥!):
+      const zLow = -0.80;
+      // 4) Sunken Bathroom (BRIGHT AQUA BLUE at Z = -0.80m!)
+      drawQuad3D([0.0,-2.7,zLow+0.01], [1.95,-2.7,zLow+0.01], [1.95,-0.95,zLow+0.01], [0.0,-0.95,zLow+0.01],
+        P.isLight ? '#a5f3fc' : '#155e75', '#06b6d4', 1.6);
+      // 5) Sunken Lower Single Bedroom & Landing (soft cool tint at Z = -0.80m!)
+      drawQuad3D([0.0,-0.95,zLow+0.01], [3.2,-0.95,zLow+0.01], [3.2,2.5,zLow+0.01], [0.0,2.5,zLow+0.01],
+        P.isLight ? '#e0f2fe' : '#1e293b', '#0284c7', 1.0);
+      drawQuad3D([1.95,-2.7,zLow+0.01], [3.2,-2.7,zLow+0.01], [3.2,-0.95,zLow+0.01], [1.95,-0.95,zLow+0.01],
+        P.isLight ? '#e0f2fe' : '#1e293b', '#94a3b8', 0.8);
+
+      // Sun Patches on Floor (ALL front Southeast windows shine in sync with hour!)
+      if (seBeam > 0.05) {
+        const sh = (hr - 9.8) * 0.25;
+        // 1) Living Room SE Balcony sun patch (Z = 0.00)
+        drawQuad3D(
+          [-2.9, 1.88, 0.02], [-0.25, 1.88, 0.02],
+          [Math.min(-0.1, -0.6 + sh), -0.2, 0.02], [Math.max(-3.1, -3.0 + sh), -0.2, 0.02],
+          `rgba(251, 191, 36, ${seBeam * 0.42})`, null
+        );
+        // 2) Sunken Lower Single Bedroom SE Front Window sun patch (Z = -0.80)
+        drawQuad3D(
+          [0.45, 2.48, zLow + 0.02], [2.75, 2.48, zLow + 0.02],
+          [Math.min(3.1, 2.45 + sh), 0.55, zLow + 0.02], [Math.max(0.1, 0.35 + sh), 0.55, zLow + 0.02],
+          `rgba(251, 191, 36, ${seBeam * 0.38})`, null
+        );
+      }
+
+      // ---- LAYER 0.5: SIMS-STYLE AUTO-CUTAWAY PERIMETER WALLS ----
+      const wallC1 = P.isLight ? '#e2e8f0' : '#252a36';
+      const wallC2 = P.isLight ? '#cbd5e1' : '#1f2430';
+      const lowH = 0.28;
+
+      // North Wall (Y = -2.7)
+      const northH = (!isTopDown && camDir.y > -0.15) ? 2.6 : lowH;
+      const northHRight = (!isTopDown && camDir.y > -0.15) ? 3.4 : zLow + 0.35;
+      pushBox(facesL1, -3.2, -2.76, 0, -2.8, -2.66, northH, '#94a3b8', wallC2, wallC1, '#64748b', 0.8);
+      pushBox(facesL1, -1.9, -2.76, 0, 0, -2.66, northH, '#94a3b8', wallC2, wallC1, '#64748b', 0.8);
+      pushBox(facesL1, 0, -2.76, zLow, 3.2, -2.66, northHRight, '#94a3b8', wallC2, wallC1, '#64748b', 0.8);
+
+      // West Wall (X = -3.2)
+      const westH = (!isTopDown && camDir.x > -0.15) ? 2.6 : lowH;
+      pushBox(facesL1, -3.26, -2.7, 0, -3.16, 2.7, westH, '#94a3b8', wallC1, wallC2, '#64748b', 0.8);
+
+      // East Wall (X = +3.2 — Solid/cutaway side wall, NO side window!)
+      const eastH = (!isTopDown && camDir.x < 0.15) ? 3.4 : zLow + 0.35;
+      pushBox(facesL1, 3.16, -2.7, zLow, 3.26, 2.5, eastH, '#94a3b8', wallC1, wallC2, '#64748b', 0.8);
+
+      // Front Southeast Wall for Sunken Lower Single Bedroom (Y = +2.50, parallel to SE Balcony!)
+      // Window sill wall + Translucent Blue Front Window (窗 ② — 下層次臥東南向推開窗!)
+      pushBox(facesL1, 0.0, 2.46, zLow, 3.2, 2.54, zLow + 0.65, '#94a3b8', wallC2, wallC1, '#64748b', 0.8);
+      pushQuad(facesL1, [[0.45,2.50,zLow+0.65],[2.75,2.50,zLow+0.65],[2.75,2.50,zLow+1.85],[0.45,2.50,zLow+1.85]],
+        S.dhCurtainAmt > 0.3 ? 'rgba(245, 222, 179, 0.88)' : 'rgba(56, 189, 248, 0.34)', '#0284c7', 2.4);
+
+      // ---- LAYER 1: FRONT DOOR + DUAL SPLIT STAIRS (DOWN ⬇️ & UP ⬆️) + SUNKEN BATH & LOWER ROOM ----
+      // Open Dark-Brown Front Door Leaf (at Entry Z = 0.00m)
+      const dAng = 0.72;
+      const dxTip = -2.8 + Math.cos(dAng) * 0.88;
+      const dyTip = -2.7 + Math.sin(dAng) * 0.88;
+      const doorH = isTopDown ? 0.55 : 2.05;
+      pushQuad(facesL1, [[-2.8,-2.7,0],[dxTip,dyTip,0],[dxTip,dyTip,doorH],[-2.8,-2.7,doorH]], '#6b4226', '#22c55e', 2.2);
+      pushBox(facesL1, -2.8, -2.75, 0, -1.9, -2.65, 0.08, '#22c55e', '#16a34a', '#15803d', '#15803d', 1);
+
+      // Entry Tall White Shoe Cabinet (Z = 0.00m)
+      pushBox(facesL1, -3.14, -2.35, 0, -2.70, -0.95, isTopDown ? 0.8 : 1.95, '#ffffff', '#e2e8f0', '#cbd5e1', '#94a3b8');
+
+      // === ⭐ KEY FEATURE: DUAL OPPOSITE STAIRWAYS SIDE-BY-SIDE! ===
+      // (A) 🔵 DOWNWARD STAIRS (⬇️ 往下 5 階: Z = 0.00m -> -0.80m into Sunken Bathroom & Lower Bedroom!)
+      // Carved cleanly from X = -1.25 -> 0.00 at Y: -2.42..-1.62
+      for (let i = 0; i < 5; i++) {
+        const sx1 = -1.25 + i * 0.25;
+        const stepTop = -i * 0.16; // 0.00, -0.16, -0.32, -0.48, -0.64 -> drops onto -0.80 floor!
+        pushBox(facesL1, sx1, -2.42, zLow, sx1 + 0.25, -1.62, stepTop, '#67e8f9', '#06b6d4', '#0891b2', '#0e7490', 1.0);
+      }
+
+      // (B) 🟠 UPWARD STAIRS (⬆️ 往上 7 階: Z = 0.00m -> +1.45m up to Upper Master Mezzanine!)
+      // Right beside the downward stairs, from X = -1.40 -> 0.00 at Y: -1.35..-0.68
+      for (let i = 0; i < 7; i++) {
+        const sx1 = -1.40 + i * 0.20;
+        const sz2 = (i + 1) * (1.45 / 7);
+        pushBox(facesL1, sx1, -1.35, 0, sx1 + 0.20, -0.68, sz2, '#f59e0b', '#d97706', '#b45309', '#78350f', 1.0);
+      }
+
+      // === 🚿 SUNKEN BATHROOM (Z = -0.80m, directly at bottom of DOWNWARD STAIRS!) ===
+      const bathWallTop = zLow + (isTopDown ? 0.45 : 0.90);
+      // Low divider wall between Bathroom and Lower Bedroom (Y = -0.95) with doorway gap
+      pushBox(facesL1, 0.65, -0.99, zLow, 1.98, -0.91, bathWallTop, '#bae6fd', '#0891b2', '#06b6d4', '#0e7490');
+      pushBox(facesL1, 1.92, -2.70, zLow, 2.00, -0.95, bathWallTop, '#bae6fd', '#0891b2', '#06b6d4', '#0e7490');
+      // 1) Glass Shower Enclosure (Z = -0.80 .. +0.85)
+      pushBox(facesL1, 0.20, -2.60, zLow, 0.82, -1.92, zLow + (isTopDown ? 0.65 : 1.65),
+        'rgba(186,230,253,0.45)', 'rgba(125,211,252,0.42)', 'rgba(56,189,248,0.45)', '#0284c7', 1.2);
+      // 2) White Ceramic Vanity + Blue Sink Basin (Z = -0.80)
+      pushBox(facesL1, 0.90, -2.60, zLow, 1.34, -2.18, zLow + 0.76, '#ffffff', '#e2e8f0', '#cbd5e1', '#64748b');
+      pushQuad(facesL1, [[0.96,-2.52,zLow+0.78],[1.28,-2.52,zLow+0.78],[1.28,-2.26,zLow+0.78],[0.96,-2.26,zLow+0.78]], '#38bdf8', '#0284c7', 1);
+      // 3) White Wall-Hung Toilet (Z = -0.80)
+      pushBox(facesL1, 1.44, -2.62, zLow + 0.24, 1.78, -2.44, zLow + 0.86, '#ffffff', '#e2e8f0', '#cbd5e1', '#64748b');
+      pushBox(facesL1, 1.44, -2.44, zLow + 0.12, 1.78, -2.06, zLow + 0.44, '#ffffff', '#e2e8f0', '#cbd5e1', '#475569');
+
+      // === 🛋️ 3M LIVING ROOM FURNITURE (Z = 0.00m) ===
+      pushBox(facesL1, -3.04, -0.32, 0, -2.20, 1.18, 0.44, '#8b5e3c', '#6f482b', '#5a3820', '#452a16');
+      pushBox(facesL1, -3.04, -0.32, 0.44, -2.80, 1.18, 0.84, '#784e30', '#5a3820', '#452a16', '#3b2312');
+      pushBox(facesL1, -1.90, 0.05, 0, -1.36, 0.85, 0.30, '#cbd5e1', '#94a3b8', '#64748b', '#475569');
+      pushBox(facesL1, -0.50, -0.15, 0, -0.14, 1.18, 0.44, '#1e293b', '#0f172a', '#020617', '#475569');
+      pushBox(facesL1, -0.26, 0.08, 0.62, -0.18, 0.94, 1.22, '#334155', '#0f172a', '#1e293b', '#64748b');
+      pushBox(facesL1, -3.00, 1.42, 0, -0.20, 1.86, 0.14, '#d4a373', '#b08968', '#9c6644', '#7f5539');
+
+      // SE Balcony Sliding Glass Door + Curtains + Railing (Z = 0.00m)
+      pushQuad(facesL1, [[-3.0,1.90,0],[-0.2,1.90,0],[-0.2,1.90,2.15],[-3.0,1.90,2.15]],
+        'rgba(125, 211, 252, 0.22)', '#0284c7', 2);
+      if (S.dhCurtainAmt > 0.02) {
+        const cw = 1.4 * S.dhCurtainAmt;
+        pushQuad(facesL1, [[-3.0,1.86,0],[-3.0+cw,1.86,0],[-3.0+cw,1.86,2.15],[-3.0,1.86,2.15]], 'rgba(245,222,179,0.9)', '#d97706', 1);
+        pushQuad(facesL1, [[-0.2-cw,1.86,0],[-0.2,1.86,0],[-0.2,1.86,2.15],[-0.2-cw,1.86,2.15]], 'rgba(245,222,179,0.9)', '#d97706', 1);
+      }
+      pushQuad(facesL1, [[-3.2,2.7,0],[0,2.7,0],[0,2.7,0.95],[-3.2,2.7,0.95]], 'rgba(148,163,184,0.18)', '#64748b', 1.6);
+
+      // === 🖥️ SUNKEN LOWER SINGLE BEDROOM FURNITURE (Z = -0.80m!) ===
+      pushBox(facesL1, 0.24, -0.20, zLow, 0.84, 0.92, zLow + 0.72, '#d4a373', '#b08968', '#9c6644', '#7f5539'); // Desk
+      pushBox(facesL1, 0.24, 1.08, zLow, 0.80, 1.98, zLow + (isTopDown ? 0.8 : 1.72), '#ffffff', '#e2e8f0', '#cbd5e1', '#94a3b8'); // Wardrobe
+      pushBox(facesL1, 1.92, -0.25, zLow, 2.96, 1.55, zLow + 0.45, '#93c5fd', '#60a5fa', '#3b82f6', '#2563eb'); // Single Bed
+      pushBox(facesL1, 2.04, -0.16, zLow + 0.45, 2.84, 0.22, zLow + 0.58, '#ffffff', '#e2e8f0', '#cbd5e1', '#94a3b8'); // Pillow
+      // Red-bordered Split AC Unit mounted directly above single bed!
+      pushBox(facesL1, 2.05, -0.78, zLow + 1.58, 2.88, -0.54, zLow + 1.84, '#ffffff', '#e2e8f0', '#ef4444', '#dc2626', 1.4);
+
+      // Draw Layer 1 sorted back-to-front!
+      facesL1.sort((a, b) => a.d - b.d).forEach(f => drawPolyPts(f.pts, f.fill, f.stroke, f.lw));
+
+      // Animated Directional Flow Arrows on BOTH Stairs (so UP vs DOWN is 100% instant!)
+      ctx.save();
+      // Downward blue glowing stream (0 -> -0.80m)
+      ctx.strokeStyle = '#06b6d4'; ctx.lineWidth = 3.2;
+      ctx.setLineDash([6, 6]); ctx.lineDashOffset = -S.t * 28;
+      const dn1 = proj(-1.35, -2.02, 0.14), dn2 = proj(0.18, -2.02, zLow + 0.14);
+      ctx.beginPath(); ctx.moveTo(dn1.x, dn1.y); ctx.lineTo(dn2.x, dn2.y); ctx.stroke();
+      // Upward orange glowing stream (0 -> +1.45m)
+      ctx.strokeStyle = '#f59e0b';
+      const up1 = proj(-1.45, -1.02, 0.14), up2 = proj(0.15, -1.02, 1.58);
+      ctx.beginPath(); ctx.moveTo(up1.x, up1.y); ctx.lineTo(up2.x, up2.y); ctx.stroke();
+      ctx.restore();
+
+      // Animated Cold Air Dots blowing from Lower Bedroom AC onto Single Bed (Z = -0.80m!)
+      for (let i = 0; i < 4; i++) {
+        const p = (S.t * 0.9 + i / 4) % 1;
+        const pt = proj(2.46, -0.54 + p * 0.82, zLow + 1.54 - p * 1.02);
+        ctx.fillStyle = `rgba(56, 189, 248, ${1 - p})`;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Southeast Breeze Streams (entering BOTH SE Balcony AND SE Bedroom Front Windows!)
+      if (S.dhWind && S.dhCurtainAmt < 0.7) {
+        ctx.save();
+        ctx.strokeStyle = '#06b6d4'; ctx.lineWidth = 2.5;
+        ctx.setLineDash([8, 8]); ctx.lineDashOffset = -S.t * 36;
+        // Stream 1: Into SE Living Balcony
+        const w1 = proj(-1.6, 3.0, 1.0), w2 = proj(-1.5, 1.0, 1.0), w3 = proj(-0.8, -0.5, 0.8);
+        ctx.beginPath(); ctx.moveTo(w1.x, w1.y); ctx.quadraticCurveTo(w2.x, w2.y, w3.x, w3.y); ctx.stroke();
+        // Stream 2: Into SE Lower Bedroom Window ②
+        const b1 = proj(1.6, 3.0, 0.4), b2 = proj(1.5, 1.1, 0.2), b3 = proj(0.8, -0.2, 0.2);
+        ctx.beginPath(); ctx.moveTo(b1.x, b1.y); ctx.quadraticCurveTo(b2.x, b2.y, b3.x, b3.y); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Helper to draw cute animated 3D Walking Character!
+      function drawWalker3D(wx, wy, wz) {
+        const moving = Math.hypot(S.targetWalker.x - wx, S.targetWalker.y - wy, S.targetWalker.z - wz) > 0.08;
+        const bob = moving ? Math.abs(Math.sin(S.t * 10)) * 0.12 : Math.sin(S.t * 3) * 0.03;
+        const foot = proj(wx, wy, wz);
+        const body = proj(wx, wy, wz + 0.68 + bob);
+        const head = proj(wx, wy, wz + 1.40 + bob);
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+        ctx.beginPath(); ctx.ellipse(foot.x, foot.y, 10, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(foot.x, foot.y); ctx.lineTo(body.x, body.y); ctx.stroke();
+        ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(body.x, body.y); ctx.lineTo(head.x, head.y + 8); ctx.stroke();
+        ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(head.x, head.y, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Elevation badge right above character's head so you literally feel going DOWN or UP!
+        const zCm = Math.round(wz * 100);
+        const zTag = zCm < -20 ? `你 (${zCm}cm)` : (zCm > 30 ? `你 (+${zCm}cm)` : '你 (0cm)');
+        ctx.font = 'bold 12px sans-serif';
+        const tw = ctx.measureText(zTag).width + 12;
+        roundRect(ctx, head.x - tw / 2, head.y - 30, tw, 18, 6);
+        ctx.fillStyle = zCm < -20 ? '#0891b2' : (zCm > 30 ? '#d97706' : '#ef4444');
+        ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+        ctx.fillText(zTag, head.x, head.y - 17);
+        ctx.restore();
+      }
+
+      if (S.walker.z < 1.1) drawWalker3D(S.walker.x, S.walker.y, S.walker.z);
+
+      // ---- LAYER 2: UPPER MEZZANINE MASTER BEDROOM (Z = +1.45m, CEILING +3.40m -> 1.95m CLEAR!) ----
+      if (S.mezzAlpha > 0.03) {
+        const mz = 1.27 + S.mezzLift; // slab bottom +1.27m, top floor +1.45m!
+        ctx.save();
+        ctx.globalAlpha = S.mezzAlpha;
+
+        if (S.mezzLift > 0.08) {
+          ctx.save();
+          ctx.strokeStyle = P.warning; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+          [[0, -2.3], [3.2, -2.3], [3.2, 2.2], [0, 2.2]].forEach(([gx, gy]) => {
+            const pB = proj(gx, gy, 1.27), pT = proj(gx, gy, mz);
+            ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pT.x, pT.y); ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        pushBox(facesL2, 0, -2.3, mz, 3.2, 2.2, mz + 0.18, '#b07b47', '#8b5e34', '#6f4518', '#583101');
+        pushBox(facesL2, 1.05, -1.6, mz + 0.18, 2.75, 0.35, mz + 0.60, '#fda4af', '#fb7185', '#f43f5e', '#be123c');
+        pushBox(facesL2, 1.18, -1.52, mz + 0.60, 1.82, -1.14, mz + 0.74, '#ffffff', '#e2e8f0', '#cbd5e1', '#94a3b8');
+        pushBox(facesL2, 1.94, -1.52, mz + 0.60, 2.58, -1.14, mz + 0.74, '#ffffff', '#e2e8f0', '#cbd5e1', '#94a3b8');
+        pushBox(facesL2, 0.16, -2.05, mz + 0.18, 0.72, -0.35, mz + 1.94, '#fef3c7', '#fde68a', '#d97706', '#b45309');
+        // Upper Master Front Southeast Window (窗 ③ — 與下層次臥同一面 4.2m 外牆開窗!)
+        pushBox(facesL2, 0.0, 2.15, mz + 0.18, 3.2, 2.23, mz + 0.72, '#d6ccc2', '#b08968', '#a47148', '#78350f', 0.8);
+        pushQuad(facesL2, [[0.50,2.20,mz+0.72],[2.70,2.20,mz+0.72],[2.70,2.20,mz+1.88],[0.50,2.20,mz+1.88]],
+          S.dhCurtainAmt > 0.3 ? 'rgba(245, 222, 179, 0.88)' : 'rgba(56, 189, 248, 0.36)', '#0284c7', 2.4);
+        facesL2.sort((a, b) => a.d - b.d).forEach(f => drawPolyPts(f.pts, f.fill, f.stroke, f.lw));
+
+        // Golden Morning Sunbeam shining through Upper Master SE Window ③!
+        if (seBeam > 0.05) {
+          const sh = (hr - 9.8) * 0.22;
+          drawQuad3D(
+            [0.55, 2.18, mz + 0.20], [2.65, 2.18, mz + 0.20],
+            [Math.min(3.0, 2.45 + sh), 0.35, mz + 0.20], [Math.max(0.2, 0.45 + sh), 0.35, mz + 0.20],
+            `rgba(251, 191, 36, ${seBeam * 0.38})`, null
+          );
+        }
+
+        // Low 195cm Ceiling Rim Frame (Z = +3.40m + mezzLift)
+        drawQuad3D([0,-2.3,mz+2.13], [3.2,-2.3,mz+2.13], [3.2,2.2,mz+2.13], [0,2.2,mz+2.13],
+          'rgba(245, 158, 11, 0.10)', '#f59e0b', 1.6);
+
+        for (let i = 0; i < 5; i++) {
+          const p = (S.t * 0.5 + i / 5) % 1;
+          const hp = proj(0.9 + i * 0.45, -0.4 + Math.sin(i * 2) * 0.7, mz + 0.8 + p * 1.1);
+          ctx.fillStyle = `rgba(249, 115, 22, ${0.85 - p * 0.5})`;
+          ctx.beginPath(); ctx.arc(hp.x, hp.y, 3.6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+
+        if (S.walker.z >= 1.1) drawWalker3D(S.walker.x, S.walker.y, S.walker.z + S.mezzLift);
+      }
+
+      // ---- OPTIONAL 5F NEIGHBOR HEIGHT OUTLINE (SPANS FULL SE FAÇADE!) ----
+      if (S.dhNeighbor) {
+        ctx.save();
+        ctx.strokeStyle = P.error; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+        const nL0 = proj(-3.2, 3.8, -0.8), nL5 = proj(-3.2, 3.8, 4.6);
+        const nR0 = proj(3.2, 3.8, -0.8),  nR5 = proj(3.2, 3.8, 4.6);
+        ctx.beginPath();
+        ctx.moveTo(nL0.x, nL0.y); ctx.lineTo(nL5.x, nL5.y);
+        ctx.lineTo(nR5.x, nR5.y); ctx.lineTo(nR0.x, nR0.y);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.08)';
+        ctx.fill();
+        ctx.setLineDash([]);
+        ctx.fillStyle = P.error; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🏢 對面 5F 舊公寓屋頂線（整排東南窗皆受遮蔽）', (nL5.x + nR5.x) / 2, nL5.y - 8);
+        ctx.restore();
+      }
+
+      // ---- CLEAN DIRECT IN-ROOM BADGES WITH ELEVATION TAGS! ----
+      function roomBadge(x, y, z, text, borderColor) {
+        const pt = proj(x, y, z);
+        ctx.save();
+        ctx.font = 'bold 12px sans-serif';
+        const tw = ctx.measureText(text).width + 12;
+        roundRect(ctx, pt.x - tw / 2, pt.y - 11, tw, 22, 6);
+        ctx.fillStyle = P.isLight ? 'rgba(255,255,255,0.93)' : 'rgba(18,20,28,0.92)';
+        ctx.fill();
+        ctx.strokeStyle = borderColor; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = P.fg; ctx.textAlign = 'center';
+        ctx.fillText(text, pt.x, pt.y + 4);
+        ctx.restore();
+      }
+
+      roomBadge(-2.35, -3.25, 0.35, '🚪 大門入口 (0cm)', '#16a34a');
+      roomBadge(-0.62, -2.02, -0.15, '⬇️ 向下樓梯', '#0891b2');
+      roomBadge(-0.68, -1.02, 1.05, '⬆️ 向上樓梯', '#d97706');
+      roomBadge(0.95,  -1.85, zLow + 0.55, '🚿 廁所衛浴 (-80cm・無窗)', '#0891b2');
+      roomBadge(-1.60,  0.65, 0.55, '🛋️ 3米客廳 (0cm)', P.primary);
+      roomBadge(-1.60,  2.35, 0.45, '☀️ 東南陽台窗①', '#f59e0b');
+      if (S.mezzAlpha < 0.55 || S.mezzLift > 0.7) {
+        roomBadge(1.65, 2.35, zLow + 1.05, '🖥️ 下層次臥・東南窗②', '#06b6d4');
+      }
+      if (S.mezzAlpha > 0.35) {
+        roomBadge(1.65, 1.85, 1.27 + S.mezzLift + 1.55, '🛏️ 上層主臥 (+145cm・東南窗③)', '#d97706');
+      }
+
+      // Top-left angle indicator
+      ctx.save();
+      roundRect(ctx, 12, 12, 232, 28, 8);
+      ctx.fillStyle = P.isLight ? 'rgba(255,255,255,0.90)' : 'rgba(18,20,28,0.88)';
+      ctx.fill();
+      ctx.strokeStyle = P.border; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = P.fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      const angleLabel = isTopDown ? '🗺️ 正上方平面（三層高低看標籤）' : '🧊 半錯層 3D（可拖曳 360° 旋轉）';
+      ctx.fillText(angleLabel, 22, 30);
+      ctx.restore();
+    }
+
+    // ================== RENDER 2: FIRST-PERSON IMMERSIVE POV ==================
+    function drawPOV() {
+      const canvas = document.getElementById('canvas-pov');
+      const fit = fitCanvas(canvas);
+      if (!fit) return;
+      const { ctx, w, h } = fit;
+      const P = getPalette();
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (S.pov === 'living') {
+        // ---- POV A: STANDING IN 3M LIVING ROOM LOOKING OUT SE SLIDING DOOR ----
+        const hr = S.povHour;
+        const sunAmt = Math.max(0, Math.exp(-Math.pow((hr - 9.8) / 2.6, 2)));
+        const highF = S.povFloorLerp; // 0 = 3F, 1 = 7F+
+        const curt = S.povCurtainLerp;
+
+        // Back window opening rect
+        const wx = w * 0.20, wy = h * 0.14, ww = w * 0.60, wh = h * 0.64;
+
+        // 1. Outside Sky through Window
+        const sky = ctx.createLinearGradient(0, wy, 0, wy + wh);
+        sky.addColorStop(0, hr > 16 ? '#fb923c' : '#38bdf8');
+        sky.addColorStop(1, hr > 16 ? '#fde68a' : '#bae6fd');
+        ctx.fillStyle = sky;
+        ctx.fillRect(wx, wy, ww, wh);
+
+        // Clouds (visible especially at 7F+!)
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        const cShift = (S.t * 8) % (ww + 80);
+        ctx.beginPath(); ctx.ellipse(wx + ((cShift) % ww), wy + 34, 34, 12, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(wx + ((cShift + ww * 0.55) % ww), wy + 52, 42, 14, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Distant Taipei skyline (only clearly visible at 7F+!)
+        if (highF > 0.15) {
+          ctx.fillStyle = `rgba(100, 116, 139, ${highF * 0.5})`;
+          for (let i = 0; i < 8; i++) {
+            const bx = wx + i * (ww / 8);
+            const bh = 30 + ((i * 23) % 55);
+            ctx.fillRect(bx, wy + wh - bh - 20, ww / 8 - 4, bh + 20);
+          }
+        }
+
+        // 2. OPPOSITE 5-STORY OLD TAIWANESE APARTMENT (Drops down when switching 3F -> 7F+!)
+        const aptTop = wy - 18 + highF * (wh * 0.88);
+        ctx.save();
+        ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip();
+        // Reddish-brown old tile apartment facade
+        ctx.fillStyle = '#9f6b5a';
+        ctx.fillRect(wx - 4, aptTop, ww + 8, wh + 40);
+        // Horizontal floor slabs
+        ctx.fillStyle = '#7c4d3e';
+        for (let f = 0; f < 4; f++) {
+          const fy = aptTop + f * 78;
+          ctx.fillRect(wx, fy, ww, 8);
+          // Neighbor windows + Green rain canopies + Iron grilles!
+          for (let col = 0; col < 3; col++) {
+            const nwx = wx + 22 + col * (ww / 3);
+            const nwy = fy + 18;
+            // Window glass
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(nwx, nwy, ww / 4.2, 42);
+            // Iron security grille bars
+            ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+            for (let b = 0; b <= 4; b++) {
+              ctx.beginPath();
+              ctx.moveTo(nwx + b * (ww / 16.8), nwy);
+              ctx.lineTo(nwx + b * (ww / 16.8), nwy + 42);
+              ctx.stroke();
+            }
+            // Classic green awning / rain canopy
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath();
+            ctx.moveTo(nwx - 5, nwy);
+            ctx.lineTo(nwx + ww / 4.2 + 5, nwy);
+            ctx.lineTo(nwx + ww / 4.2 + 10, nwy - 9);
+            ctx.lineTo(nwx - 10, nwy - 9);
+            ctx.closePath(); ctx.fill();
+            // AC outdoor box
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(nwx + ww / 4.2 + 8, nwy + 16, 22, 18);
+          }
+        }
+        ctx.restore();
+
+        // Balcony railing outside sliding door
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(wx, wy + wh * 0.72); ctx.lineTo(wx + ww, wy + wh * 0.72); ctx.stroke();
+
+        // 3. INTERIOR ROOM WALLS, CEILING, WHITE TILE FLOOR
+        const roomDim = (1 - (sunAmt * 0.45 + highF * 0.35) * (1 - curt * 0.78));
+        // Ceiling
+        ctx.fillStyle = P.isLight ? '#f1f5f9' : '#262933';
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(w,0); ctx.lineTo(wx+ww, wy); ctx.lineTo(wx, wy); ctx.closePath(); ctx.fill();
+        // Left wall (with brown sofa hint)
+        ctx.fillStyle = P.isLight ? '#e2e8f0' : '#1f222b';
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(wx, wy); ctx.lineTo(wx, wy+wh); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+        // Right wall (glossy black TV wall)
+        ctx.fillStyle = P.isLight ? '#cbd5e1' : '#1b1e26';
+        ctx.beginPath(); ctx.moveTo(w,0); ctx.lineTo(wx+ww, wy); ctx.lineTo(wx+ww, wy+wh); ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+        // White tile floor
+        ctx.fillStyle = P.isLight ? '#f8fafc' : '#2f3441';
+        ctx.beginPath(); ctx.moveTo(0,h); ctx.lineTo(wx, wy+wh); ctx.lineTo(wx+ww, wy+wh); ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+        // Raised wood platform by window
+        ctx.fillStyle = '#c89b6e';
+        ctx.beginPath();
+        ctx.moveTo(wx, wy+wh); ctx.lineTo(wx+ww, wy+wh);
+        ctx.lineTo(wx+ww+36, wy+wh+32); ctx.lineTo(wx-36, wy+wh+32);
+        ctx.closePath(); ctx.fill();
+
+        // Brown sofa edge (left) & Black TV wall panel (right)
+        ctx.fillStyle = '#784e30';
+        ctx.beginPath(); ctx.moveTo(0, h*0.65); ctx.lineTo(wx*0.72, h*0.62); ctx.lineTo(wx*0.72, h*0.92); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.moveTo(w, h*0.32); ctx.lineTo(wx+ww+w*0.04, h*0.38); ctx.lineTo(wx+ww+w*0.04, h*0.72); ctx.lineTo(w, h*0.80); ctx.closePath(); ctx.fill();
+
+        // Window Frame
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+        ctx.strokeRect(wx, wy, ww, wh);
+        ctx.beginPath(); ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh); ctx.stroke();
+
+        // 4. ANIMATED CREAM CURTAINS
+        const cw = (ww * 0.5) * (0.14 + curt * 0.86);
+        ctx.fillStyle = 'rgba(245, 232, 208, 0.94)';
+        ctx.fillRect(wx, wy, cw, wh);
+        ctx.fillRect(wx + ww - cw, wy, cw, wh);
+        // Curtain folds
+        ctx.strokeStyle = 'rgba(180, 155, 120, 0.5)'; ctx.lineWidth = 1.5;
+        for (let x = wx + 12; x < wx + cw; x += 14) { ctx.beginPath(); ctx.moveTo(x, wy); ctx.lineTo(x, wy + wh); ctx.stroke(); }
+        for (let x = wx + ww - cw + 12; x < wx + ww; x += 14) { ctx.beginPath(); ctx.moveTo(x, wy); ctx.lineTo(x, wy + wh); ctx.stroke(); }
+
+        // 5. SUNBEAM ON FLOOR (brighter when curtains open & high sun or 7F+)
+        const beamAlpha = Math.max(0, (sunAmt * 0.35 + highF * 0.25) * (1 - curt * 0.85));
+        if (beamAlpha > 0.04) {
+          const lg = ctx.createLinearGradient(w/2, wy+wh, w/2, h);
+          lg.addColorStop(0, `rgba(253, 224, 71, ${beamAlpha})`);
+          lg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.moveTo(wx + cw, wy + wh); ctx.lineTo(wx + ww - cw, wy + wh);
+          ctx.lineTo(w * 0.88, h); ctx.lineTo(w * 0.12, h);
+          ctx.closePath(); ctx.fill();
+        }
+
+        // Room darkness veil when dim
+        ctx.fillStyle = `rgba(15, 23, 42, ${Math.max(0, roomDim * 0.42)})`;
+        ctx.fillRect(0, 0, w, h);
+
+        // Status overlay pill
+        const badgeText = S.povHighFloor
+          ? '✨ 對比模式：7F 以上（越過對面 5F 舊公寓屋頂，看得到藍天與遠景！）'
+          : (S.povCurtain
+            ? '🪟 現實 3F（拉上窗簾）：保住了隱私，但室內自然光立刻變暗'
+            : '🏢 現實 3F（拉開窗簾）：窗外正對隔壁 5F 舊公寓窗戶與雨遮，無棟距隱私');
+        ctx.font = 'bold 12px sans-serif';
+        const bw = Math.min(w - 24, ctx.measureText(badgeText).width + 24);
+        roundRect(ctx, (w - bw) / 2, 12, bw, 28, 8);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.84)'; ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center';
+        ctx.fillText(badgeText, w / 2, 30);
+
+      } else if (S.pov === 'master') {
+        // ---- POV B: STANDING INSIDE UPPER 190CM MASTER MEZZANINE (EYE-LEVEL RISES!) ----
+        // Eye height ~ S.povHeight - 10 cm; ceiling at 190 cm!
+        // As S.povHeight goes 155 -> 186, ceiling presses closer to the top of viewport!
+        const ratio = (S.povHeight - 155) / 31; // 0..1
+        const ceilY = 78 - ratio * 52; // 78px down to 26px (ceiling literally slams near eyes!)
+        const floorY = h - 66 + ratio * 18;
+        const bx = w * 0.16, bw = w * 0.68;
+
+        // Flat pressing ceiling
+        ctx.fillStyle = '#d6ccc2';
+        ctx.fillRect(0, 0, w, ceilY);
+        // Dark wood floor
+        ctx.fillStyle = '#6f4e37';
+        ctx.beginPath(); ctx.moveTo(0,h); ctx.lineTo(bx, floorY); ctx.lineTo(bx+bw, floorY); ctx.lineTo(w,h); ctx.closePath(); ctx.fill();
+        // Side walls
+        ctx.fillStyle = '#e7ded4';
+        ctx.beginPath(); ctx.moveTo(0,ceilY); ctx.lineTo(bx, ceilY); ctx.lineTo(bx, floorY); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(w,ceilY); ctx.lineTo(bx+bw, ceilY); ctx.lineTo(bx+bw, floorY); ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+        // Back wall (warm cream WITH REAL SOUTHEAST WINDOW!)
+        ctx.fillStyle = '#f5ebe0';
+        ctx.fillRect(bx, ceilY, bw, floorY - ceilY);
+        ctx.strokeStyle = '#a89f91'; ctx.lineWidth = 2;
+        ctx.strokeRect(bx, ceilY, bw, floorY - ceilY);
+
+        // Tall 3-door Wardrobe on LEFT (ALMOST TOUCHING CEILING - leaves only 6px gap!)
+        const wW = bw * 0.28;
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+        ctx.fillRect(bx + 12, ceilY + 6, wW, floorY - ceilY - 6);
+        ctx.strokeRect(bx + 12, ceilY + 6, wW, floorY - ceilY - 6);
+        for (let d = 1; d < 3; d++) {
+          ctx.beginPath();
+          ctx.moveTo(bx + 12 + (wW / 3) * d, ceilY + 6);
+          ctx.lineTo(bx + 12 + (wW / 3) * d, floorY);
+          ctx.stroke();
+        }
+
+        // REAL SOUTHEAST WINDOW ABOVE/BESIDE DOUBLE BED (facing opposite old apartment!)
+        const mwx = bx + bw * 0.38, mwy = ceilY + 18, mww = bw * 0.44, mwh = Math.max(54, (floorY - ceilY) * 0.42);
+        // Outside 5F red-brick apartment & sky sliver
+        ctx.fillStyle = '#bae6fd'; ctx.fillRect(mwx, mwy, mww, mwh);
+        ctx.fillStyle = '#9f6b5a'; ctx.fillRect(mwx, mwy + mwh * 0.22, mww, mwh * 0.78);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(mwx + mww * 0.14, mwy + mwh * 0.38, mww * 0.28, mwh * 0.46);
+        ctx.fillRect(mwx + mww * 0.58, mwy + mwh * 0.38, mww * 0.28, mwh * 0.46);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.strokeRect(mwx, mwy, mww, mwh);
+        ctx.beginPath(); ctx.moveTo(mwx + mww / 2, mwy); ctx.lineTo(mwx + mww / 2, mwy + mwh); ctx.stroke();
+        // Morning sunbeam falling onto double bed
+        const mg = ctx.createLinearGradient(mwx + mww / 2, mwy + mwh, mwx + mww / 2, floorY);
+        mg.addColorStop(0, 'rgba(253, 224, 71, 0.28)');
+        mg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        ctx.fillStyle = mg;
+        ctx.beginPath();
+        ctx.moveTo(mwx, mwy + mwh); ctx.lineTo(mwx + mww, mwy + mwh);
+        ctx.lineTo(mwx + mww + 26, floorY); ctx.lineTo(mwx - 26, floorY);
+        ctx.closePath(); ctx.fill();
+
+        // Double Bed on RIGHT
+        const bedX = bx + bw * 0.38, bedW = bw * 0.46, bedTop = floorY - 72;
+        ctx.fillStyle = '#8b5e34'; ctx.fillRect(bedX, bedTop - 22, bedW, 26); // Headboard
+        ctx.fillStyle = '#fda4af'; ctx.fillRect(bedX, bedTop, bedW, 72); // Blanket
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(bedX + 12, bedTop - 8, bedW * 0.36, 20);
+        ctx.fillRect(bedX + bedW * 0.52, bedTop - 8, bedW * 0.36, 20);
+
+        // Door frame on far right (almost zero margin above door!)
+        ctx.strokeStyle = '#5c4033'; ctx.lineWidth = 4;
+        ctx.strokeRect(bx + bw - 48, ceilY + 8, 42, floorY - ceilY - 8);
+
+        // Warm trapped heat shimmer near ceiling
+        for (let i = 0; i < 8; i++) {
+          const hx = bx + 20 + ((i * 63 + S.t * 14) % (bw - 40));
+          const hy = ceilY + 12 + Math.sin(S.t * 2.5 + i) * 5;
+          ctx.fillStyle = 'rgba(249, 115, 22, 0.45)';
+          ctx.beginPath(); ctx.arc(hx, hy, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Raised Hand Silhouette touching ceiling!
+        if (S.povHand) {
+          const handY = Math.max(ceilY + 2, ceilY + (190 - S.povHeight) * 2.2 - 30);
+          ctx.save();
+          ctx.fillStyle = handY <= ceilY + 6 ? 'rgba(239, 68, 68, 0.85)' : 'rgba(59, 130, 246, 0.75)';
+          ctx.font = 'bold 28px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('✋', w * 0.52, handY + 24);
+          if (handY <= ceilY + 6) {
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('💥 舉手直接摸到天花板！', w * 0.52, handY + 46);
+          }
+          ctx.restore();
+        }
+
+        // Ceiling warning bar
+        ctx.fillStyle = S.povHeight >= 175 ? '#ef4444' : '#f59e0b';
+        ctx.fillRect(0, ceilY - 4, w, 4);
+        roundRect(ctx, (w - 370) / 2, h - 42, 370, 28, 8);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.86)'; ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`身高 ${S.povHeight}cm ｜ 頭頂餘裕僅 ${190 - S.povHeight}cm ｜ 有東南對外窗③`, w / 2, h - 24);
+
+      } else {
+        // ---- POV C: LOWER SINGLE BEDROOM (CLOSE WINDOW + AC BLOWING RIGHT ONTO BED!) ----
+        const bx = w * 0.14, by = h * 0.14, bw = w * 0.72, bh = h * 0.66;
+        // Room box
+        ctx.fillStyle = P.isLight ? '#f1f5f9' : '#252932'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = P.isLight ? '#f8fafc' : '#2c313d'; ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = P.border; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+
+        // Push-out Window (left-center) showing close neighbor wall & iron grille!
+        const wx = bx + 24, wy = by + 24, ww = bw * 0.36, wh = bh * 0.48;
+        ctx.fillStyle = '#9f6b5a'; ctx.fillRect(wx, wy, ww, wh);
+        ctx.fillStyle = '#334155'; ctx.fillRect(wx + 16, wy + 22, ww * 0.55, wh * 0.55);
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.4;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath(); ctx.moveTo(wx + 16 + i * (ww * 0.11), wy + 22); ctx.lineTo(wx + 16 + i * (ww * 0.11), wy + 22 + wh * 0.55); ctx.stroke();
+        }
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.strokeRect(wx, wy, ww, wh);
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('窗外近貼鄰房鐵窗', wx + ww / 2, wy + wh - 8);
+
+        // Desk below window
+        ctx.fillStyle = '#c89b6e'; ctx.fillRect(bx + 18, by + bh - 62, ww + 12, 12);
+        ctx.fillRect(bx + 24, by + bh - 50, 8, 50);
+        ctx.fillRect(bx + ww + 16, by + bh - 50, 8, 50);
+
+        // Single Bed on RIGHT
+        const bedX = bx + bw * 0.54, bedW = bw * 0.40, bedY = by + bh - 66;
+        ctx.fillStyle = '#334155'; ctx.fillRect(bedX, bedY - 22, bedW, 24); // Iron frame
+        ctx.fillStyle = '#60a5fa'; ctx.fillRect(bedX, bedY, bedW, 66);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(bedX + bedW * 0.25, bedY - 8, bedW * 0.5, 22); // Pillow
+
+        // SPLIT AC MOUNTED DIRECTLY ABOVE SINGLE BED!
+        const acX = bedX + bedW * 0.12, acY = by + 18, acW = bedW * 0.76, acH = 26;
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
+        roundRect(ctx, acX, acY, acW, acH, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('冷氣室內機', acX + acW / 2, acY + 17);
+
+        // Animated cold wind hitting pillow!
+        if (S.povAC) {
+          for (let i = 0; i < 6; i++) {
+            const p = (S.t * 0.85 + i / 6) % 1;
+            const yPos = acY + acH + 6 + p * (bedY - acY - acH - 12);
+            const alpha = Math.sin(p * Math.PI);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha * 0.9})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(acX + 18, yPos);
+            ctx.quadraticCurveTo(acX + acW / 2, yPos + 10, acX + acW - 18, yPos);
+            ctx.stroke();
+          }
+          roundRect(ctx, bedX - 10, bedY - 46, bedW + 20, 24, 6);
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.92)'; ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif';
+          ctx.fillText('⚠️ 冷風正對枕頭與頭部直吹！', bedX + bedW / 2, bedY - 30);
+        }
+      }
+    }
+
+    // ================== RENDER 3: TETRIS STAGGERED NEIGHBORS ==================
+    function drawTetris() {
+      const canvas = document.getElementById('canvas-tetris');
+      const fit = fitCanvas(canvas);
+      if (!fit) return;
+      const { ctx, w, h } = fit;
+      const P = getPalette();
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = P.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padX = Math.max(20, w * 0.07);
+      const colW = (w - padX * 2) / 2;
+      const xL = padX;
+      const xR = padX + colW;
+      const slab = 10;
+
+      // Vertical layout: 4F (top) | 3F 本戶 (TRUE HALF-SPLIT-LEVEL: Left 0cm, Right sunk -80cm -> +340cm!) | 2F (bottom)
+      const yTop = 18;
+      const y3FloorL = h - 122;   // Left 3M Living floor (0 cm)
+      const y3FloorR = h - 86;    // Right Sunken Bath & Lower Bedroom floor (-80 cm, 36px lower!)
+      const h300 = 136;
+      const h420 = 192;
+      const y3CeilL = y3FloorL - h300;
+      const y3CeilR = y3FloorR - h420; // Clearly steps UP above left ceiling too!
+
+      // ---- 4F NEIGHBOR (STAGGERED: Left = 4.2m Bedroom, Right = 3.0m LIVING ROOM!) ----
+      ctx.fillStyle = P.isLight ? '#fff7ed' : '#2a221c';
+      ctx.fillRect(xL, yTop, colW, y3CeilL - slab - yTop);
+      ctx.fillStyle = P.isLight ? '#eff6ff' : '#1b2638';
+      ctx.fillRect(xR, yTop, colW, y3CeilR - slab - yTop);
+
+      // 4F Living Room sofa + TV + walking neighbor icon
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(xR + 18, y3CeilR - slab - 26, 44, 26);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(xR + colW - 34, y3CeilR - slab - 36, 12, 36);
+      const walkX = xR + colW * 0.5 + Math.sin(S.t * 2.2) * (colW * 0.16);
+      const walkY = y3CeilR - slab;
+      if (S.tNoise) {
+        ctx.fillStyle = P.error;
+        ctx.beginPath(); ctx.arc(walkX, walkY - 34, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = P.error; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(walkX, walkY - 28); ctx.lineTo(walkX, walkY - 12);
+        const leg = Math.sin(S.t * 9) * 6;
+        ctx.moveTo(walkX, walkY - 12); ctx.lineTo(walkX - leg, walkY);
+        ctx.moveTo(walkX, walkY - 12); ctx.lineTo(walkX + leg, walkY);
+        ctx.stroke();
+      }
+      ctx.fillStyle = P.fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('4F 鄰居：4.2米臥室區', xL + colW / 2, yTop + 24);
+      ctx.fillStyle = P.error;
+      ctx.fillText('4F 鄰居：3米客廳＋走道', xR + colW / 2, yTop + 20);
+      ctx.font = '12px sans-serif';
+      ctx.fillText('（正好壓在 3F 主臥上方！）', xR + colW / 2, yTop + 37);
+
+      // ---- 3F OUR UNIT (TRUE HALF-SPLIT-LEVEL HIGHLIGHT!) ----
+      // Left: Middle Level 3M Living & Entry (0 cm)
+      ctx.fillStyle = P.isLight ? '#dbeafe' : '#1e3a5f';
+      ctx.fillRect(xL, y3CeilL, colW, h300);
+      // Right: 4.2M Split Mezzanine (Sunk -80 cm bottom -> +340 cm top!)
+      const lowerH = 92;
+      const mezzSlab = 10;
+      const yMezzBot = y3FloorR - lowerH;
+      const yMezzTop = yMezzBot - mezzSlab;
+
+      ctx.fillStyle = P.isLight ? '#ffedd5' : '#3d2817';
+      ctx.fillRect(xR, y3CeilR, colW, yMezzTop - y3CeilR); // Upper master (+145cm)
+      ctx.fillStyle = P.isLight ? '#cffafe' : '#164e63';
+      ctx.fillRect(xR, yMezzBot, colW * 0.42, lowerH);     // Sunken Bathroom (-80cm, Aqua!)
+      ctx.fillStyle = P.isLight ? '#fef3c7' : '#352a18';
+      ctx.fillRect(xR + colW * 0.42, yMezzBot, colW * 0.58, lowerH); // Sunken Lower Single (-80cm)
+
+      // Furniture in 3F
+      ctx.fillStyle = '#784e30'; ctx.fillRect(xL + 16, y3FloorL - 28, 52, 28);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(xL + colW - 86, y3FloorL - 42, 12, 42);
+
+      // BOTH UPWARD ⬆️ & DOWNWARD ⬇️ SPLIT STAIRS AT CENTER!
+      // 1) Upward warm-amber stairs (0cm -> +145cm Upper Master)
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.6;
+      for (let i = 0; i < 6; i++) {
+        const sx = xL + colW - 60 + i * 10;
+        const sy = y3FloorL - (i + 1) * ((y3FloorL - yMezzTop) / 6);
+        ctx.beginPath(); ctx.moveTo(sx, sy + 12); ctx.lineTo(sx, sy); ctx.lineTo(sx + 10, sy); ctx.stroke();
+      }
+      // 2) Downward cyan stairs (0cm -> -80cm Sunken Bath & Lower Bedroom!)
+      ctx.strokeStyle = '#0891b2'; ctx.lineWidth = 2.6;
+      for (let i = 0; i < 4; i++) {
+        const sx = xL + colW - 44 + i * 11;
+        const sy = y3FloorL + (i + 1) * ((y3FloorR - y3FloorL) / 4);
+        ctx.beginPath(); ctx.moveTo(sx, sy - 9); ctx.lineTo(sx, sy); ctx.lineTo(sx + 11, sy); ctx.stroke();
+      }
+
+      // Upper Master Bed
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(xR + colW * 0.38, yMezzTop - 22, 82, 22);
+      ctx.fillStyle = '#fff'; ctx.fillRect(xR + colW * 0.38 + 6, yMezzTop - 28, 22, 8);
+      // Sunken Bathroom Toilet & Lower Single Bed + AC
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(xR + 18, y3FloorR - 22, 22, 22); // Toilet
+      ctx.fillStyle = '#3b82f6'; ctx.fillRect(xR + colW * 0.50, y3FloorR - 22, 70, 22); // Single bed
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(xR + colW * 0.58, yMezzBot + 10, 42, 11); // AC
+
+      // ---- 2F NEIGHBOR (Below stepped slab!) ----
+      ctx.fillStyle = P.isLight ? '#fff7ed' : '#2a221c';
+      ctx.fillRect(xL, y3FloorL + slab, colW, h - (y3FloorL + slab) - 10);
+      ctx.fillStyle = P.isLight ? '#eff6ff' : '#1b2638';
+      ctx.fillRect(xR, y3FloorR + slab, colW, h - (y3FloorR + slab) - 10);
+      ctx.fillStyle = P.muted; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('2F 鄰居：4.2米臥室區', xL + colW / 2, y3FloorL + slab + 32);
+      ctx.fillText('2F 鄰居：3米客廳區', xR + colW / 2, y3FloorR + slab + 28);
+
+      // Stepped Concrete Tetris Slabs!
+      ctx.fillStyle = P.isLight ? '#334155' : '#94a3b8';
+      ctx.fillRect(xL, y3FloorL, colW, slab);
+      ctx.fillRect(xR, y3FloorR, colW, slab);
+      ctx.fillRect(xR - 4, y3FloorL, 8, y3FloorR - y3FloorL + slab); // Step-down retaining riser!
+      ctx.fillRect(xL, y3CeilL - slab, colW, slab);
+      ctx.fillRect(xR, y3CeilR - slab, colW, slab);
+      ctx.fillRect(xR - 4, y3CeilR - slab, 8, y3CeilL - y3CeilR + slab);
+      // Wood Mezzanine Deck
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(xR, yMezzTop, colW, mezzSlab);
+
+      // Highlight Border around 3F Half-Split-Level Unit!
+      ctx.strokeStyle = P.primary;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(xL, y3FloorL);
+      ctx.lineTo(xL, y3CeilL);
+      ctx.lineTo(xR, y3CeilL);
+      ctx.lineTo(xR, y3CeilR);
+      ctx.lineTo(xR + colW, y3CeilR);
+      ctx.lineTo(xR + colW, y3FloorR);
+      ctx.lineTo(xR, y3FloorR);
+      ctx.lineTo(xR, y3FloorL);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Clear Room & Split-Stair Labels inside 3F
+      ctx.fillStyle = P.fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('★ 中層 0cm：3米客廳＆玄關', xL + colW / 2, y3CeilL + 24);
+      ctx.fillStyle = '#d97706';
+      ctx.fillText('⬆️ 往上+145', xL + colW - 36, yMezzTop + 4);
+      ctx.fillStyle = '#0891b2';
+      ctx.fillText('⬇️ 往下-80', xL + colW - 36, y3FloorR + 2);
+      ctx.fillStyle = P.fg;
+      ctx.fillText('★ 上層主臥 (+145cm)', xR + colW / 2, y3CeilR + 22);
+      ctx.fillText('🚿 廁所(-80)', xR + colW * 0.21, yMezzBot + 32);
+      ctx.fillText('🖥️ 次臥(-80)', xR + colW * 0.71, yMezzBot + 36);
+
+      // ANIMATION 1: 4F Neighbor Noise Ripples penetrating slab into 3F Master!
+      if (S.tNoise) {
+        const nx = xR + colW * 0.5;
+        const ny = y3CeilR - slab;
+        for (let r = 0; r < 3; r++) {
+          const p = (S.t * 0.7 + r / 3) % 1;
+          ctx.strokeStyle = `rgba(239, 68, 68, ${(1 - p) * 0.85})`;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(nx, ny + 4, 10 + p * 74, 0.1 * Math.PI, 0.9 * Math.PI);
+          ctx.stroke();
+        }
+        ctx.fillStyle = P.error; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('🔊 腳步／拉椅子低頻聲向下傳導', nx, y3CeilR + 48);
+      }
+
+      // ANIMATION 2: Cold sinks / Heat rises
+      if (S.tHeat) {
+        for (let i = 0; i < 6; i++) {
+          const p = (S.t * 0.6 + i / 6) % 1;
+          // Cold sinking in lower bedroom
+          const cx = xR + 28 + i * ((colW - 56) / 6);
+          const cy = yMezzBot + 18 + p * (lowerH - 34);
+          ctx.fillStyle = `rgba(56, 189, 248, ${1 - p})`;
+          ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+
+          // Heat rising in upper master
+          const hx = xR + 28 + i * ((colW - 56) / 6);
+          const hy = yMezzTop - 16 - p * (yMezzTop - y3CeilR - 24);
+          ctx.fillStyle = `rgba(249, 115, 22, ${0.9 - p * 0.4})`;
+          ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    // ================== Main 60fps Loop ==================
+    let prev = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      S.t += dt;
+
+      // Smooth interpolations for 360° camera (bulletproof negative-safe shortest angle), mezzanine mode, walker & curtains
+      const camLerp = Math.min(1, dt * (S.dragging ? 18 : 4.2));
+      const twoPi = Math.PI * 2;
+      let dyaw = ((((S.targetYaw - S.yaw) % twoPi) + Math.PI * 3) % twoPi) - Math.PI;
+      S.yaw += dyaw * camLerp;
+      S.pitch += (S.targetPitch - S.pitch) * camLerp;
+
+      const wantAlpha = S.mezzMode === 'hide' ? 0 : (S.mezzMode === 'lift' ? 0.92 : 1.0);
+      const wantLift  = S.mezzMode === 'show' ? 0 : (S.mezzMode === 'lift' ? 1.95 : 1.35);
+      S.mezzAlpha += (wantAlpha - S.mezzAlpha) * Math.min(1, dt * 6);
+      S.mezzLift  += (wantLift  - S.mezzLift)  * Math.min(1, dt * 6);
+
+      // Smooth waypoint-by-waypoint walking (literally climbs UP or steps DOWN the stairs!)
+      const dxW = S.targetWalker.x - S.walker.x;
+      const dyW = S.targetWalker.y - S.walker.y;
+      const dzW = S.targetWalker.z - S.walker.z;
+      const distW = Math.hypot(dxW, dyW, dzW);
+      if (distW < 0.08 && S.walkerQueue.length > 0) {
+        S.targetWalker = S.walkerQueue.shift();
+      } else if (distW > 0.001) {
+        const stepSpeed = Math.min(distW, dt * 2.4);
+        S.walker.x += (dxW / distW) * stepSpeed;
+        S.walker.y += (dyW / distW) * stepSpeed;
+        S.walker.z += (dzW / distW) * stepSpeed;
+      }
+
+      S.dhCurtainAmt += ((S.dhCurtain ? 1 : 0) - S.dhCurtainAmt) * Math.min(1, dt * 7);
+      S.povFloorLerp += ((S.povHighFloor ? 1 : 0) - S.povFloorLerp) * Math.min(1, dt * 5.5);
+      S.povCurtainLerp += ((S.povCurtain ? 1 : 0) - S.povCurtainLerp) * Math.min(1, dt * 7);
+
+      if (S.tab === 'dollhouse') {
+        if (S.tourPlaying) {
+          S.tourTimer += dt;
+          if (S.tourTimer >= 5.2) {
+            applyTourStep((S.tourStep + 1) % TOUR_STOPS.length, true);
+          }
+        }
+        drawDollhouse();
+      } else if (S.tab === 'pov') {
+        drawPOV();
+      } else if (S.tab === 'tetris') {
+        drawTetris();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('themechange', () => {
+      if (S.tab === 'dollhouse') drawDollhouse();
+      else if (S.tab === 'pov') drawPOV();
+      else drawTetris();
+    });
+
+    requestAnimationFrame(loop);
+
+    const btnTheme = document.getElementById('btn-theme-toggle');
+    if (btnTheme) {
+      btnTheme.addEventListener('click', () => {
+        const root = document.documentElement;
+        const goingDark = root.classList.contains('light');
+        root.classList.toggle('light', !goingDark);
+        root.classList.toggle('dark', goingDark);
+        btnTheme.textContent = goingDark ? '☀️ 淺色模式' : '🌙 深色模式';
+        window.dispatchEvent(new Event('themechange'));
+      });
+    }
+  </script>
+</body>
+</html>
